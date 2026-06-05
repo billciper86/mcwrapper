@@ -1,0 +1,33 @@
+name: Build Android APK
+on: 
+  push:
+    branches: [ main, master ]
+  workflow_dispatch: # Cho phép bấm nút build thủ công khi cần
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Thiết lập Cache cho Buildozer
+        uses: actions/cache@v4
+        with:
+          path: .buildozer
+          key: ${{ runner.os }}-buildozer-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-buildozer-
+
+      - name: Tiến hành Build APK bằng Buildozer
+        uses: ArtemSanya/buildozer-action@v1
+        with:
+          workdir: .
+          buildozer_version: stable
+
+      - name: Tải file APK lên GitHub Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kivy-App-APK
+          path: bin/*.apk
