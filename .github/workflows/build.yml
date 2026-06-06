@@ -25,7 +25,7 @@ jobs:
       - name: Build APK with Buildozer
         run: |
           export PATH=$PATH:~/.local/bin
-          buildozer android debug
+          yes | buildozer android debug
 
       - name: Upload APK file
         uses: actions/upload-artifact@v4
